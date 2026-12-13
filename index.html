@@ -1105,7 +1105,7 @@ function fx(enter) {
   const sc = $('.scroll'), hb = $('.hh-bg img'), gal = $('.gal');
   if (sc && (hb || gal)) sc.addEventListener('scroll', () => { const y = sc.scrollTop; if (hb) hb.style.transform = `translateY(${y * .35}px) scale(${1.08 + y / 2400})`; if (gal) gal.style.setProperty('--py', Math.min(y, 330) + 'px'); }, { passive: true });
   const ld = $('.land'); if (ld) { const bg = ld.querySelector('.land-bg img'); ld.addEventListener('scroll', () => { bg.style.transform = `translateY(${ld.scrollTop * .4}px) scale(1.1)`; }, { passive: true }); }
-  app.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count, t0 = performance.now(); const step = t => { const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.textContent = bd(fmt(Math.round(to * e))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  app.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count, t0 = performance.now(); const step = t => { const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.innerHTML = bd(fmt(Math.round(to * e))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
   app.querySelectorAll('.feat,.cat,.qcard').forEach(c => { c.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-3px)`; }); c.addEventListener('pointerleave', () => { c.style.transform = ''; }); });
 }
 
